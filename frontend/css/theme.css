@@ -1,0 +1,33 @@
+/* theme.css — light mode variable overrides + global color transitions */
+:root[data-theme="light"] {
+  --bg-base: #FBF6F2;       /* warm cream */
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F4EAE4;
+  --accent: #E8533F;        /* deeper coral for contrast on light */
+  --accent-2: #ED8A2E;
+  --accent-soft: #FBE3DD;
+  --text-primary: #1A1310;
+  --text-secondary: #6B5D56;
+  --positive: #1FA76B;
+  --neutral: #D99411;
+  --negative: #C32338;
+  --border: #ECDDD5;
+  --shadow-card: 0 4px 24px rgba(60, 30, 20, 0.10);
+}
+
+/* Smooth 300ms transitions on all color properties */
+*,
+*::before,
+*::after {
+  transition: background-color var(--transition), border-color var(--transition),
+    color var(--transition), box-shadow var(--transition);
+}
+
+/* The radial reveal overlay used during theme switching */
+#theme-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  will-change: clip-path;
+}

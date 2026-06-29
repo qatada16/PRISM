@@ -1,0 +1,211 @@
+/* components.css — cards, buttons, tags, badges, inputs */
+
+/* --- Cards --- */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-card);
+}
+
+/* --- Text-only buttons with underline-slide hover --- */
+.btn {
+  position: relative;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: var(--space-2) 0;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+}
+.btn:hover::after { transform: scaleX(1); }
+.btn:disabled { color: var(--text-secondary); cursor: not-allowed; opacity: 0.6; }
+.btn:disabled::after { display: none; }
+
+.btn-accent { color: var(--accent); }
+.btn-danger { color: var(--negative); }
+.btn-danger::after { background: var(--negative); }
+
+/* Primary filled action (Analyze) */
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-5);
+  font-family: var(--font-display);
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: filter var(--transition), transform 120ms ease;
+}
+.btn-primary:hover { filter: brightness(1.1); }
+.btn-primary:active { transform: translateY(1px); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* --- Inputs --- */
+.input, .textarea, .select {
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  color: var(--text-primary);
+  outline: none;
+}
+.input:focus, .textarea:focus, .select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.textarea { min-height: 120px; line-height: 1.5; }
+
+.field-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-2);
+}
+
+/* --- Category pill badge (2-letter abbreviation) --- */
+.cat-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.4em;
+  height: 2.4em;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+/* --- Free-tier badge --- */
+.free-badge {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--positive);
+  border: 1px solid var(--positive);
+  border-radius: 999px;
+  padding: 1px 7px;
+  margin-left: var(--space-2);
+}
+
+/* --- Sentiment bar (full width, bottom of reply card) --- */
+.sentiment-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #fff;
+}
+.sentiment-bar .eyebrow { color: rgba(255,255,255,0.85); }
+.sentiment-Positive { background: var(--positive); }
+.sentiment-Neutral { background: var(--neutral); }
+.sentiment-Negative { background: var(--negative); }
+
+/* --- Toast --- */
+.toast-wrap {
+  position: fixed;
+  bottom: var(--space-5);
+  right: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  z-index: 10000;
+}
+.toast {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  box-shadow: var(--shadow-card);
+  max-width: 320px;
+  font-size: 0.85rem;
+}
+.toast.error { border-left-color: var(--negative); }
+.toast.success { border-left-color: var(--positive); }
+
+/* --- Theme toggle: engraved pill seated in the topbar --- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  /* engraved / inset into the bar */
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.40),
+              inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+}
+.theme-toggle .ti-icon {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.theme-toggle .ti-label { white-space: nowrap; line-height: 1; }
+.theme-toggle svg { width: 20px; height: 20px; display: block; }
+.theme-toggle svg [stroke] { stroke: var(--accent); }
+.theme-toggle svg [fill]:not([fill="none"]) { fill: var(--accent); }
+
+/* hover: pops out of the groove with an accent ring + glow */
+.theme-toggle:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+  background: var(--bg-elevated);
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 6px 16px rgba(0, 0, 0, 0.30);
+}
+.theme-toggle:hover .ti-icon { transform: rotate(-14deg) scale(1.1); }
+.theme-toggle:active {
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
+  color: var(--text-secondary);
+}
+
+/* --- Tag pill (history filters etc.) --- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}

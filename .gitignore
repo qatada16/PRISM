@@ -1,0 +1,26 @@
+# Secrets & runtime data — NEVER commit these
+.env
+backend/.prism_secret
+*.db
+backend/prism.db
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Logs / temp
+*.log
+s.err
+s.out
+server.err.log
+server.out.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
